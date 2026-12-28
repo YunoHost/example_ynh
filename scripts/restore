@@ -17,8 +17,11 @@ ynh_restore "$install_dir"
 
 ### $install_dir will automatically be initialized with some decent
 ### permissions by default... however, you may need to recursively reapply
-### ownership to all files such as after the ynh_setup_source step
-chown -R "$app:www-data" "$install_dir"
+### ownership to all files such as after the ynh_setup_source step.
+### For security purpose, ownership should be set to "$app:$app" when the app is served behind
+### the reverse proxy (i.e. using 'proxy_pass' or 'fastcgi_pass' directives in the nginx.conf),
+### and to "$app:www-data" when dealing with static files to be served directly by nginx).
+chown -R "$app:$app" "$install_dir"
 
 #=================================================
 # RESTORE THE DATA DIRECTORY
