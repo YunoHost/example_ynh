@@ -53,9 +53,11 @@ ynh_setup_source --dest_dir="$install_dir"
 ### $install_dir will automatically be initialized with some decent
 ### permission by default... however, you may need to recursively reapply
 ### ownership to all files such as after the ynh_setup_source step.
-### For security purpose, ownership should be set to "$app:$app" when the app is served behind
-### the reverse proxy (i.e. using 'proxy_pass' or 'fastcgi_pass' directives in the nginx.conf),
-### and to "$app:www-data" when dealing with static files to be served directly by nginx).
+### For security purpose, ownership should preferably be set to "$app:$app" which is the stricter option,
+### typically when an app is served by the reverse proxy (i.e. using `proxy_pass` directive in nginx.conf).
+### In some cases nevertheless, ownership has to be set to "$app:www-data", such as:
+### - static files to be served directly by nginx (i.e. no server processing expected)
+### - PHP apps served using `fastcgi_pass` directive in nginx.conf
 chown -R "$app:$app" "$install_dir"
 
 #=================================================
